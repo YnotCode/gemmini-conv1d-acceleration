@@ -1,0 +1,3 @@
+[warn] Neither build.sbt nor a 'project' directory in the current directory: /home/avarkey/eecs570/chipyard/generators/gemmini/src/test/scala
+c) continue
+q) quit

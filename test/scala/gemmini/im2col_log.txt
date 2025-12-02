@@ -1,0 +1,2302 @@
+[info] welcome to sbt 1.8.2 (N/A Java 20.0.2-internal)
+[info] loading settings for project chipyard-build from plugins.sbt ...
+[info] loading project definition from /home/avarkey/eecs570/chipyard/project
+[info] loading settings for project chipyardRoot from build.sbt ...
+[info] loading settings for project testchipip from build.sbt ...
+[info] loading settings for project barf from build.sbt ...
+[info] loading settings for project constellation from build.sbt ...
+[info] loading settings for project icenet from build.sbt ...
+[info] loading settings for project cva6 from build.sbt ...
+[info] loading settings for project ibex from build.sbt ...
+[info] loading settings for project sodor from build.sbt ...
+[info] loading settings for project radiance from build.sbt ...
+[info] loading settings for project midas_target_utils from build.sbt ...
+[info] resolving key references (48750 settings) ...
+[info] set current project to chipyardRoot (in build file:/home/avarkey/eecs570/chipyard/)
+============================================================
+Im2Col Test - Configured for 1D Convolution
+============================================================
+test configuration:
+  Block size: 16
+  1D Convolution: seq_len=8, kernel_size=4
+  Output positions: 5
+  (Modeled as 2D: Input=1×8, Kernel=1×4, Stride=1)
+
+SRAM initialized with pattern: address i -> [i*10, i*10+1, ..., i*10+15]
+(Using multiplier of 10 to stay within signed 8-bit range: -128 to 127)
+First few SRAM entries:
+  Address 0: [0, 1, 2, 3, ...]
+  Address 1: [10, 11, 12, 13, ...]
+  Address 2: [20, 21, 22, 23, ...]
+  Address 3: [30, 31, 32, 33, ...]
+  Address 4: [40, 41, 42, 43, ...]
+
+Expected pattern (if behaving like Toeplitz):
+  Row 0: [0, 10, 20, 30, 0, 0, ...]
+  Row 1: [10, 20, 30, 40, 0, 0, ...]
+  Row 2: [20, 30, 40, 50, 0, 0, ...]
+  Row 3: [30, 40, 50, 60, 0, 0, ...]
+  Row 4: [40, 50, 60, 70, 0, 0, ...]
+
+Cycle 0: Request #0 sent (start_addr=0)
+Cycle 2: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 2: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 3: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 3: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 4: SRAM bank 0 read request, addr = 1
+  Providing data: [10, 11, 12, 13, ...] 
+Cycle 4: SRAM bank 1 read request, addr = 1
+  Providing data: [10, 11, 12, 13, ...] 
+Cycle 5: SRAM bank 0 read request, addr = 2
+  Providing data: [20, 21, 22, 23, ...] 
+Cycle 5: SRAM bank 1 read request, addr = 2
+  Providing data: [20, 21, 22, 23, ...] 
+Cycle 6: SRAM bank 0 read request, addr = 3
+  Providing data: [30, 31, 32, 33, ...] 
+Cycle 6: SRAM bank 1 read request, addr = 3
+  Providing data: [30, 31, 32, 33, ...] 
+
+Cycle 6: Valid response #0
+  im2col_end = 0
+  im2col_turn = 4
+  Actual output: [20, 0, 0, 0, ...]
+Cycle 7: SRAM bank 0 read request, addr = 4
+  Providing data: [40, 41, 42, 43, ...] 
+Cycle 7: SRAM bank 1 read request, addr = 4
+  Providing data: [40, 41, 42, 43, ...] 
+
+Cycle 7: Valid response #1
+  im2col_end = 0
+  im2col_turn = 4
+  Actual output: [30, 0, 0, 0, ...]
+Cycle 8: SRAM bank 0 read request, addr = 4
+  Providing data: [40, 41, 42, 43, ...] 
+Cycle 8: SRAM bank 1 read request, addr = 4
+  Providing data: [40, 41, 42, 43, ...] 
+
+Cycle 8: Valid response #2
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [40, 0, 0, 0, ...]
+Cycle 9: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 9: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 9: Valid response #3
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [40, 0, 0, 0, ...]
+Cycle 10: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 10: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 10: Valid response #4
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 11: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 11: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 11: Valid response #5
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 12: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 12: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 12: Valid response #6
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 13: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 13: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 13: Valid response #7
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 14: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 14: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 14: Valid response #8
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 15: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 15: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 15: Valid response #9
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 16: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 16: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 16: Valid response #10
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 17: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 17: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 17: Valid response #11
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 18: SRAM bank 0 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+Cycle 18: SRAM bank 1 read request, addr = 0
+  Providing data: [0, 1, 2, 3, ...] 
+
+Cycle 18: Valid response #12
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+
+Cycle 19: Valid response #13
+  im2col_end = 1
+  im2col_turn = 4
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 20: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 20: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 20: Valid response #14
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 21: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 21: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 21: Valid response #15
+  im2col_end = 0
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 22: SRAM bank 0 read request, addr = 9
+  Providing data: [90, 91, 92, 93, ...] 
+Cycle 22: SRAM bank 1 read request, addr = 9
+  Providing data: [90, 91, 92, 93, ...] 
+Cycle 23: SRAM bank 0 read request, addr = 10
+  Providing data: [100, 101, 102, 103, ...] 
+Cycle 23: SRAM bank 1 read request, addr = 10
+  Providing data: [100, 101, 102, 103, ...] 
+Cycle 24: SRAM bank 0 read request, addr = 11
+  Providing data: [110, 111, 112, 113, ...] 
+Cycle 24: SRAM bank 1 read request, addr = 11
+  Providing data: [110, 111, 112, 113, ...] 
+
+Cycle 24: Valid response #16
+  im2col_end = 0
+  im2col_turn = 3
+  Actual output: [100, 0, 0, 0, ...]
+Cycle 25: SRAM bank 0 read request, addr = 12
+  Providing data: [120, 121, 122, 123, ...] 
+Cycle 25: SRAM bank 1 read request, addr = 12
+  Providing data: [120, 121, 122, 123, ...] 
+
+Cycle 25: Valid response #17
+  im2col_end = 0
+  im2col_turn = 3
+  Actual output: [110, 0, 0, 0, ...]
+Cycle 26: SRAM bank 0 read request, addr = 12
+  Providing data: [120, 121, 122, 123, ...] 
+Cycle 26: SRAM bank 1 read request, addr = 12
+  Providing data: [120, 121, 122, 123, ...] 
+
+Cycle 26: Valid response #18
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [120, 0, 0, 0, ...]
+Cycle 27: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 27: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 27: Valid response #19
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [120, 0, 0, 0, ...]
+Cycle 28: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 28: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 28: Valid response #20
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [80, 0, 0, 0, ...]
+Cycle 29: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 29: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 29: Valid response #21
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 30: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 30: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 30: Valid response #22
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 31: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 31: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 31: Valid response #23
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 32: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 32: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 32: Valid response #24
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 33: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 33: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 33: Valid response #25
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 34: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 34: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 34: Valid response #26
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 35: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 35: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 35: Valid response #27
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 36: SRAM bank 0 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+Cycle 36: SRAM bank 1 read request, addr = 8
+  Providing data: [80, 81, 82, 83, ...] 
+
+Cycle 36: Valid response #28
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+
+Cycle 37: Valid response #29
+  im2col_end = 1
+  im2col_turn = 3
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 38: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 38: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 38: Valid response #30
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 39: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 39: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 39: Valid response #31
+  im2col_end = 0
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 40: SRAM bank 0 read request, addr = 17
+  Providing data: [170, 171, 172, 173, ...] 
+Cycle 40: SRAM bank 1 read request, addr = 17
+  Providing data: [170, 171, 172, 173, ...] 
+Cycle 41: SRAM bank 0 read request, addr = 18
+  Providing data: [180, 181, 182, 183, ...] 
+Cycle 41: SRAM bank 1 read request, addr = 18
+  Providing data: [180, 181, 182, 183, ...] 
+Cycle 42: SRAM bank 0 read request, addr = 19
+  Providing data: [190, 191, 192, 193, ...] 
+Cycle 42: SRAM bank 1 read request, addr = 19
+  Providing data: [190, 191, 192, 193, ...] 
+
+Cycle 42: Valid response #32
+  im2col_end = 0
+  im2col_turn = 2
+  Actual output: [-76, 0, 0, 0, ...]
+Cycle 43: SRAM bank 0 read request, addr = 20
+  WARNING: Address 20 not in SRAM data
+Cycle 43: SRAM bank 1 read request, addr = 20
+  WARNING: Address 20 not in SRAM data
+
+Cycle 43: Valid response #33
+  im2col_end = 0
+  im2col_turn = 2
+  Actual output: [-66, 0, 0, 0, ...]
+Cycle 44: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 44: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 44: Valid response #34
+  im2col_end = 0
+  im2col_turn = 2
+  Actual output: [-66, 0, 0, 0, ...]
+Cycle 45: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 45: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 45: Valid response #35
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [-96, 0, 0, 0, ...]
+Cycle 46: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 46: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 47: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 47: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 47: Valid response #36
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [-96, 0, 0, 0, ...]
+Cycle 48: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 48: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 48: Valid response #37
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 49: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 49: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 49: Valid response #38
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 50: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 50: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 50: Valid response #39
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 51: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 51: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 51: Valid response #40
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 52: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 52: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 52: Valid response #41
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 53: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 53: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 53: Valid response #42
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 54: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 54: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 54: Valid response #43
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 55: SRAM bank 0 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+Cycle 55: SRAM bank 1 read request, addr = 16
+  Providing data: [160, 161, 162, 163, ...] 
+
+Cycle 55: Valid response #44
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+
+Cycle 56: Valid response #45
+  im2col_end = 1
+  im2col_turn = 2
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 57: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 57: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+
+Cycle 57: Valid response #46
+  im2col_end = 1
+  im2col_turn = 1
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 58: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 58: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+
+Cycle 58: Valid response #47
+  im2col_end = 0
+  im2col_turn = 1
+  Actual output: [0, 0, 0, 0, ...]
+Cycle 59: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 59: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 60: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 60: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 61: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 61: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 62: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 62: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 63: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 63: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 64: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 64: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 65: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 65: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 66: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 66: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 67: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 67: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 68: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 68: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 69: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 69: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 70: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 70: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 71: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 71: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 72: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 72: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 73: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 73: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 74: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 74: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 75: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 75: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 76: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 76: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 77: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 77: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 78: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 78: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 79: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 79: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 80: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 80: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 81: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 81: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 82: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 82: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 83: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 83: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 84: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 84: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 85: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 85: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 86: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 86: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 87: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 87: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 88: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 88: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 89: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 89: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 90: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 90: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 91: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 91: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 92: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 92: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 93: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 93: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 94: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 94: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 95: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 95: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 96: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 96: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 97: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 97: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 98: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 98: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 99: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 99: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 100: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 100: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 101: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 101: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 102: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 102: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 103: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 103: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 104: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 104: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 105: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 105: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 106: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 106: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 107: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 107: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 108: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 108: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 109: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 109: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 110: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 110: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 111: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 111: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 112: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 112: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 113: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 113: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 114: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 114: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 115: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 115: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 116: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 116: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 117: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 117: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 118: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 118: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 119: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 119: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 120: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 120: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 121: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 121: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 122: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 122: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 123: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 123: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 124: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 124: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 125: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 125: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 126: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 126: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 127: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 127: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 128: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 128: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 129: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 129: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 130: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 130: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 131: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 131: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 132: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 132: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 133: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 133: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 134: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 134: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 135: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 135: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 136: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 136: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 137: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 137: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 138: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 138: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 139: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 139: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 140: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 140: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 141: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 141: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 142: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 142: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 143: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 143: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 144: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 144: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 145: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 145: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 146: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 146: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 147: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 147: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 148: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 148: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 149: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 149: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 150: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 150: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 151: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 151: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 152: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 152: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 153: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 153: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 154: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 154: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 155: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 155: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 156: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 156: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 157: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 157: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 158: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 158: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 159: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 159: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 160: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 160: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 161: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 161: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 162: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 162: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 163: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 163: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 164: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 164: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 165: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 165: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 166: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 166: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 167: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 167: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 168: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 168: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 169: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 169: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 170: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 170: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 171: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 171: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 172: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 172: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 173: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 173: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 174: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 174: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 175: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 175: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 176: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 176: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 177: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 177: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 178: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 178: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 179: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 179: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 180: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 180: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 181: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 181: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 182: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 182: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 183: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 183: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 184: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 184: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 185: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 185: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 186: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 186: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 187: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 187: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 188: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 188: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 189: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 189: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 190: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 190: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 191: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 191: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 192: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 192: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 193: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 193: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 194: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 194: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 195: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 195: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 196: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 196: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 197: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 197: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 198: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 198: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 199: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 199: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 200: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 200: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 201: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 201: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 202: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 202: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 203: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 203: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 204: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 204: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 205: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 205: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 206: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 206: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 207: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 207: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 208: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 208: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 209: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 209: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 210: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 210: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 211: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 211: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 212: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 212: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 213: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 213: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 214: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 214: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 215: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 215: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 216: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 216: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 217: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 217: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 218: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 218: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 219: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 219: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 220: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 220: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 221: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 221: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 222: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 222: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 223: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 223: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 224: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 224: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 225: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 225: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 226: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 226: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 227: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 227: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 228: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 228: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 229: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 229: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 230: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 230: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 231: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 231: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 232: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 232: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 233: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 233: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 234: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 234: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 235: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 235: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 236: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 236: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 237: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 237: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 238: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 238: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 239: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 239: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 240: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 240: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 241: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 241: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 242: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 242: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 243: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 243: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 244: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 244: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 245: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 245: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 246: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 246: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 247: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 247: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 248: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 248: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 249: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 249: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 250: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 250: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 251: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 251: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 252: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 252: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 253: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 253: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 254: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 254: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 255: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 255: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 256: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 256: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 257: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 257: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 258: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 258: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 259: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 259: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 260: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 260: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 261: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 261: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 262: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 262: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 263: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 263: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 264: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 264: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 265: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 265: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 266: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 266: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 267: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 267: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 268: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 268: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 269: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 269: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 270: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 270: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 271: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 271: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 272: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 272: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 273: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 273: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 274: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 274: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 275: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 275: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 276: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 276: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 277: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 277: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 278: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 278: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 279: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 279: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 280: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 280: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 281: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 281: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 282: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 282: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 283: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 283: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 284: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 284: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 285: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 285: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 286: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 286: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 287: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 287: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 288: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 288: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 289: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 289: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 290: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 290: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 291: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 291: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 292: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 292: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 293: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 293: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 294: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 294: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 295: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 295: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 296: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 296: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 297: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 297: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 298: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 298: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 299: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 299: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 300: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 300: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 301: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 301: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 302: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 302: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 303: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 303: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 304: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 304: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 305: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 305: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 306: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 306: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 307: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 307: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 308: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 308: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 309: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 309: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 310: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 310: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 311: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 311: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 312: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 312: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 313: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 313: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 314: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 314: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 315: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 315: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 316: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 316: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 317: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 317: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 318: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 318: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 319: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 319: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 320: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 320: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 321: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 321: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 322: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 322: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 323: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 323: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 324: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 324: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 325: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 325: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 326: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 326: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 327: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 327: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 328: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 328: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 329: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 329: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 330: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 330: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 331: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 331: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 332: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 332: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 333: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 333: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 334: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 334: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 335: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 335: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 336: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 336: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 337: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 337: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 338: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 338: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 339: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 339: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 340: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 340: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 341: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 341: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 342: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 342: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 343: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 343: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 344: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 344: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 345: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 345: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 346: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 346: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 347: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 347: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 348: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 348: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 349: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 349: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 350: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 350: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 351: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 351: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 352: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 352: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 353: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 353: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 354: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 354: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 355: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 355: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 356: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 356: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 357: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 357: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 358: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 358: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 359: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 359: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 360: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 360: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 361: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 361: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 362: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 362: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 363: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 363: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 364: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 364: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 365: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 365: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 366: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 366: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 367: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 367: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 368: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 368: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 369: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 369: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 370: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 370: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 371: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 371: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 372: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 372: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 373: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 373: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 374: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 374: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 375: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 375: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 376: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 376: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 377: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 377: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 378: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 378: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 379: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 379: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 380: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 380: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 381: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 381: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 382: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 382: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 383: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 383: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 384: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 384: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 385: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 385: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 386: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 386: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 387: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 387: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 388: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 388: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 389: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 389: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 390: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 390: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 391: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 391: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 392: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 392: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 393: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 393: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 394: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 394: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 395: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 395: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 396: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 396: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 397: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 397: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 398: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 398: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 399: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 399: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 400: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 400: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 401: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 401: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 402: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 402: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 403: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 403: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 404: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 404: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 405: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 405: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 406: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 406: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 407: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 407: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 408: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 408: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 409: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 409: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 410: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 410: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 411: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 411: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 412: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 412: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 413: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 413: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 414: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 414: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 415: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 415: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 416: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 416: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 417: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 417: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 418: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 418: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 419: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 419: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 420: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 420: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 421: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 421: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 422: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 422: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 423: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 423: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 424: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 424: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 425: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 425: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 426: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 426: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 427: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 427: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 428: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 428: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 429: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 429: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 430: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 430: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 431: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 431: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 432: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 432: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 433: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 433: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 434: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 434: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 435: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 435: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 436: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 436: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 437: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 437: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 438: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 438: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 439: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 439: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 440: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 440: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 441: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 441: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 442: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 442: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 443: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 443: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 444: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 444: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 445: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 445: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 446: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 446: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 447: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 447: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 448: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 448: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 449: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 449: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 450: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 450: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 451: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 451: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 452: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 452: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 453: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 453: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 454: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 454: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 455: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 455: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 456: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 456: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 457: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 457: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 458: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 458: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 459: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 459: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 460: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 460: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 461: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 461: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 462: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 462: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 463: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 463: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 464: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 464: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 465: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 465: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 466: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 466: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 467: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 467: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 468: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 468: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 469: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 469: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 470: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 470: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 471: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 471: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 472: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 472: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 473: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 473: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 474: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 474: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 475: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 475: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 476: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 476: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 477: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 477: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 478: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 478: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 479: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 479: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 480: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 480: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 481: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 481: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 482: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 482: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 483: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 483: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 484: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 484: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 485: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 485: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 486: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 486: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 487: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 487: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 488: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 488: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 489: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 489: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 490: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 490: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 491: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 491: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 492: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 492: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 493: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 493: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 494: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 494: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 495: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 495: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 496: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 496: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 497: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 497: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 498: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 498: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 499: SRAM bank 0 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+Cycle 499: SRAM bank 1 read request, addr = 24
+  WARNING: Address 24 not in SRAM data
+
+============================================================
+PERFORMANCE METRICS - Im2Col
+============================================================
+Requests sent: 1
+Total cycles: 500
+First response at cycle: 6
+Last response at cycle: 58
+Latency (first to last response): 53 cycles
+Total SRAM reads: 990
+Valid responses received: 48
+Target: 5 requests with outputs
+Average cycles per output: 10.416666666666666
+SRAM reads per output: 20.625
+Average cycles per request: 500.0
+Average outputs per request: 48.0
+
+Output data summary (first few):
+  Output 0: [20, 0, 0, 0, ...]
+  Output 1: [30, 0, 0, 0, ...]
+  Output 2: [40, 0, 0, 0, ...]
+  Output 3: [40, 0, 0, 0, ...]
+  Output 4: [0, 0, 0, 0, ...]
+  Output 5: [0, 0, 0, 0, ...]
+  Output 6: [0, 0, 0, 0, ...]
+  Output 7: [0, 0, 0, 0, ...]
+  Output 8: [0, 0, 0, 0, ...]
+  Output 9: [0, 0, 0, 0, ...]
+
+NOTE: Im2Col generates multiple outputs per request based on kernel sliding.
+Total outputs generated: 48
+============================================================
+[info] Im2ColTest:
+[info] Im2Col
+[info] - should perform 1D convolution (for comparison with Toeplitz)
+[info] Run completed in 5 seconds, 990 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] Total time: 9 s, completed Dec 1, 2025, 9:24:11 PM
